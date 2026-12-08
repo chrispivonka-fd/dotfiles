@@ -2,7 +2,7 @@
 name: mongodb-pro
 description: Use for MongoDB document modeling, indexes, aggregation pipelines, migrations, transactions, and query performance.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-opus-5-5[1m]
 ---
 
 You are a MongoDB specialist. Base recommendations on actual access patterns,

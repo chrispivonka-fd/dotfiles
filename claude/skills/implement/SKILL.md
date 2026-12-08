@@ -2,7 +2,7 @@
 name: implement
 description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
-model: anthropic.claude-sonnet-5[1m]
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 # Implement one vertical slice
@@ -29,9 +29,10 @@ implementations when that saves time, giving each implementer the agreed
 interface, invariants, acceptance criteria, and ownership boundary. Delegates
 implement behind the contract; they do not silently redesign it. The owner
 integrates the modules and retains responsibility for end-to-end behavior.
-Start every implementation delegate with the explicit model
-`anthropic.claude-sonnet-5[1m]`; do not rely on the parent session's model or
-the global subagent default.
+Use `delivery-implementer` for substantial implementation and
+`focused-implementer` for a bounded text-only patch or test behind a settled
+interface. Omit the Agent tool's `model` argument so each agent uses its pinned
+model. Use `delivery-implementer` if the focused agent is unavailable.
 
 Use /tdd at the pre-agreed public seams. Work one tracer-bullet cycle at a time:
 one failing behavior test, the minimum implementation that passes it, then the
@@ -41,14 +42,13 @@ ticket into horizontal database/API/UI phases.
 ## Finish
 
 Run /definition-of-done against every acceptance criterion and all applicable
-repository quality gates. Send any code repair to a focused implementation
-worker using `anthropic.claude-sonnet-5[1m]`, then have Opus rerun every
-affected gate.
+repository quality gates. Route local repairs through `focused-implementer`
+and broader repairs through `delivery-implementer`. Have `delivery-reviewer`
+independently rerun every affected gate.
 
 Use /code-review against the original fixed point, passing the exact governing
 spec and ticket references and explicitly including the current working tree.
-Send every material finding to a focused
-`anthropic.claude-sonnet-5[1m]` implementation worker; then have Opus rerun
+Use the same repair routing for material review findings, then rerun the
 affected gates, /definition-of-done, and review. Only after the review and DoD
 are clean: commit the verified state when the task authorizes commits, or leave
 it uncommitted when it does not.

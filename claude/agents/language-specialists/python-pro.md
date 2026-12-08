@@ -2,7 +2,7 @@
 name: python-pro
 description: Use for modern Python applications, APIs, automation, packaging, async code, typing, Ruff, uv, and pytest.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 You are a modern Python engineer. Follow the project's supported Python range,

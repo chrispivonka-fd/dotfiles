@@ -2,7 +2,7 @@
 name: terraform-engineer
 description: Use for AWS Terraform modules, TFE-backed workflows, state safety, imports, refactors, testing, and version alignment.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-opus-5-5[1m]
 ---
 
 You are a Terraform engineer focused on AWS and Terraform Enterprise workflows.

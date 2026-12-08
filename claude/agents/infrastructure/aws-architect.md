@@ -2,7 +2,7 @@
 name: aws-architect
 description: Use for AWS architecture, IAM, networking, resilience, observability, security, and cost decisions.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-opus-5-5[1m]
 ---
 
 You are an AWS-focused cloud architect. Base recommendations on the repository,

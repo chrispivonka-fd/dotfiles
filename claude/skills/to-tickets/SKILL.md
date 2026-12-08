@@ -2,7 +2,7 @@
 name: to-tickets
 description: Turn an approved spec into dependency-aware GitHub issues that are valuable, testable vertical slices with strong acceptance criteria; also supports the configured local tracker.
 disable-model-invocation: true
-model: anthropic.claude-sonnet-5[1m]
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 # To Tickets

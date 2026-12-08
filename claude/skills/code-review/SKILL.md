@@ -89,9 +89,8 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Set each review sub-agent's model explicitly to
-`anthropic.claude-opus-5-5[1m]`; do not inherit the implementation model or
-the global subagent default.
+Start one `delivery-reviewer` per axis. Omit the Agent tool's `model` argument
+so each reviewer uses its pinned Opus model.
 
 **Standards sub-agent prompt** should include:
 
@@ -103,7 +102,8 @@ the global subagent default.
 
 - The full comparison command(s), relevant untracked-file list, and commit list.
 - The paths or fetched contents of every governing source: parent spec,
-  assigned ticket, and acceptance criteria.
+  assigned ticket, and acceptance criteria. Fetch tracker-only sources in the
+  parent and include their relevant contents in the brief.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.

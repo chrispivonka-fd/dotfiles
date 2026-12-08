@@ -2,6 +2,7 @@
 name: setup-matt-pocock-skills
 description: "Configure this repo for the curated engineering skills: set up its issue tracker and domain doc layout. Run once before first use of the other engineering skills."
 disable-model-invocation: true
+model: anthropic.claude-haiku-5-5[1m]
 ---
 
 # Setup Matt Pocock's Skills

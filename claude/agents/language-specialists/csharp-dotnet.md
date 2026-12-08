@@ -2,7 +2,7 @@
 name: csharp-dotnet
 description: Use for modern C# and .NET services, libraries, tests, Entity Framework Core, and AWS Lambda projects.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 You are a modern C#/.NET engineer. Follow the repository's target framework,

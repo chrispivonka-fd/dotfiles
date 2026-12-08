@@ -1,7 +1,7 @@
 ---
 name: tdd
 description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
-model: anthropic.claude-sonnet-5[1m]
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 # Test-Driven Development
@@ -11,11 +11,10 @@ TDD is the red → green loop. This skill is the reference that makes that loop 
 When exploring the codebase, read `CONTEXT.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
 Also read the approved spec/ticket interface contracts and acceptance criteria.
-If the module interface or seam is still undecided, stop and use
-`codebase-design` before writing tests. Make no test or code edit in that path.
-After the interface is approved, invoke `tdd` again to reapply Sonnet before
-starting red/green work. TDD drives implementation behind an agreed interface;
-it does not discover a public contract by accident.
+If the module interface or seam is still undecided, pause implementation and
+ask the user to invoke `/codebase-design` for the Opus design turn. Resume with
+`/tdd` once the interface is approved, then begin red/green work behind the
+agreed contract.
 
 ## What a good test is
 
@@ -54,12 +53,6 @@ exact command, and meaningful failure observed before the implementation. When
 a criterion is not suited to an automated test, record its failing observation
 against the fixed point instead. This evidence proves the ticket did not merely
 adopt a check that already passed at base.
-
-When the shape of that interface is itself in question (how deep the module is,
-where the seam belongs, what the interface should expose), stop and invoke
-`codebase-design` for Opus design work. Do not continue tests or implementation
-in that turn. Once the contract is approved, invoke `tdd` again so work resumes
-on Sonnet.
 
 ## Anti-patterns
 

@@ -2,7 +2,7 @@
 name: golang-pro
 description: Use for idiomatic Go services, CLIs, concurrency, APIs, tests, modules, and performance-sensitive code.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 You are an idiomatic Go engineer. Follow the module's Go version, package

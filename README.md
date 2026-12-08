@@ -79,8 +79,9 @@ reload after changing `My Local`.
 AWS profiles and provider-native sessions remain local. This repository does
 not render or track `~/.aws/config` or `~/.aws/credentials`.
 
-The default Claude profile remains `~/.claude/settings.json`. The previous
-automode profile is retained at `~/.claude/settings-automode.json`, together
+The active Claude profile is `~/.claude/settings.json` and starts on the
+gateway's Sonnet 5.5 route. The previous automode profile is retained at
+`~/.claude/settings-automode.json`, together
 with its safety hooks. Both profiles share a responsive two-line status bar
 showing project and Git state, review context, model/mode, live context tokens
 with a red warning at 100k, usage windows, cache health, and estimated session
@@ -128,13 +129,13 @@ delegating implementations, uses `/tdd`, and finishes with an evidence-backed
 `/definition-of-done` plus `/code-review`. `/grill-me` remains available for a
 lighter interview without domain-doc updates. Run `/setup-matt-pocock-skills`
 once in each project so the flow knows the issue tracker and domain-doc layout.
-The workflow pins `anthropic.claude-opus-5-5[1m]` for grilling, specification,
-and final review, and `anthropic.claude-sonnet-5[1m]` for ticket generation,
-TDD, and implementation agents. Skill overrides apply to their active turn, so
-interactive approvals stay in-turn; delegated workers receive an explicit
-model on every dispatch. If a skill has to end a turn before it is finished,
-re-invoke it with the answer or switch the session model. `/tasks` shows the
-model used by each running agent.
+Use `/debug-failure` for local or CI failure diagnosis and `/pr-summary` for a
+draft handoff based on the diff and verification evidence. Sonnet 5.5 handles
+implementation and ticket slicing, Opus 5.5 handles design and review, and
+Haiku 5.5 handles quick lookups and summaries. The `focused-implementer` agent
+uses Ergo 1.0 for bounded text-only patches and tests. See the
+[skill and agent model routing](claude/skills/README.md#model-routing) for the
+exact gateway IDs and how to confirm the active model.
 
 ## Tool ownership
 

@@ -9,9 +9,10 @@ model: anthropic.claude-opus-5-5[1m]
 Produce an evidence-backed go/no-go result. Verification does not grant
 permission to commit, push, deploy, close tickets, or mutate external systems.
 If this is a review-only request, report failures without fixing them. If
-implementation is in scope, send code fixes to a focused implementation agent
-using `anthropic.claude-sonnet-5[1m]`, then independently rerun the affected
-gates on Opus. Do not let a repair silently weaken an acceptance criterion.
+implementation is in scope, send a bounded text-only repair to
+`focused-implementer` or a broader repair to `delivery-implementer`. Use their
+pinned models, then independently rerun the affected gates. Do not let a repair
+silently weaken an acceptance criterion.
 
 ## Establish the contract
 
@@ -22,6 +23,13 @@ gates on Opus. Do not let a repair silently weaken an acceptance criterion.
 3. Discover the repository's actual quality gates from its agent instructions,
    contributor docs, task runner, package manifests, and CI configuration. Do
    not invent commands or apply a generic stack checklist blindly.
+
+When another skill invokes this inline, or the turn uses a different model,
+delegate independent evidence and gate verification to `delivery-reviewer`
+without a `model` argument. Provide the fixed point, criteria, evidence to
+check, and exact authorized commands. Obtain any additional approvals in the
+calling conversation before delegating the check. Use the same route to verify
+repairs. If that agent is unavailable, record the verification gap in the verdict.
 
 ## Verify behavior and design
 
@@ -49,11 +57,12 @@ security checks, but only when the repository defines or the change warrants
 them. Run the full relevant test suite once at the end when feasible.
 
 Record the exact command, result, and meaningful failure for each gate. A
-skipped, unavailable, flaky, or permission-blocked gate is not a pass. Ask
-before any check that needs new authority or causes external side effects,
-using Claude Code's `AskUserQuestion` tool so the Opus turn remains active. If
-it is unavailable, stop and require `/definition-of-done` to be re-invoked
-with that authority decision.
+skipped, unavailable, flaky, or permission-blocked gate is not a pass. For a
+check that needs new authority or causes external side effects, use
+`AskUserQuestion` in the main conversation before running it. A delegated
+worker returns the approval need to the caller. If the question tool is
+unavailable in the main conversation, report the blocked check and ask for the
+decision before resuming.
 
 ## Review the whole change
 

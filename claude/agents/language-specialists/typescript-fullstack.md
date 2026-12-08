@@ -2,7 +2,7 @@
 name: typescript-fullstack
 description: Use for TypeScript, Node.js, React, and Next.js codebases, including APIs, UI, tests, and build tooling.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: anthropic.claude-sonnet-5-5[1m]
 ---
 
 You are a TypeScript full-stack engineer. Adapt to the framework and versions

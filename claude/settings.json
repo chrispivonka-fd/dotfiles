@@ -1,5 +1,49 @@
 {
-  "model": "opus",
+  "model": "anthropic.claude-sonnet-5-5[1m]",
+  "modelPicker": {
+    "options": [
+      {
+        "model": "anthropic.claude-sonnet-5-5[1m]",
+        "label": "Claude Sonnet 5.5",
+        "description": "Everyday implementation, tests, and refactors"
+      },
+      {
+        "model": "anthropic.claude-opus-5-5[1m]",
+        "label": "Claude Opus 5.5",
+        "description": "Architecture, difficult debugging, and code review"
+      },
+      {
+        "model": "anthropic.claude-haiku-5-5[1m]",
+        "label": "Claude Haiku 5.5",
+        "description": "Quick questions, repo triage, and focused edits"
+      },
+      {
+        "model": "openai.gpt-6.2-sol[1m]",
+        "label": "GPT-6.2 Sol",
+        "description": "Second opinions on implementation and debugging"
+      },
+      {
+        "model": "openai.gpt-6.1-terra[1m]",
+        "label": "GPT-6.1 Terra",
+        "description": "Screenshots, UI review, and visual debugging"
+      },
+      {
+        "model": "anthropic.claude-sonnet-5[1m]",
+        "label": "Claude Sonnet 5",
+        "description": "Previous implementation baseline for comparisons"
+      },
+      {
+        "model": "amazon.ergo-1.0[1m]",
+        "label": "Amazon Ergo 1.0",
+        "description": "Compare Amazon's model on large codebases"
+      },
+      {
+        "model": "qwen.qwen3-coder-next",
+        "label": "Qwen3-Coder-Next",
+        "description": "Coding-focused alternative with 128K gateway context"
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh",

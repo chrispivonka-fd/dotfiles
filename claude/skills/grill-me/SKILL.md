@@ -12,6 +12,6 @@ but do not create or edit domain docs or ADRs in this lightweight flow; use
 interview to settle behavior and then agree the affected deep modules, their
 small public interfaces, invariants, adapters, and test seams before handing
 the result to `/to-spec`. For a consequential new interface, use the
-`codebase-design/DESIGN-IT-TWICE.md` process with explicit Opus 5.5 delegates
+`codebase-design/DESIGN-IT-TWICE.md` process with `interface-designer` delegates
 and record the user's in-turn choice, without creating domain docs. For a
 general plan or decision, call the Skill tool with "grilling" only.
